@@ -177,6 +177,7 @@ console.log('\n');
 
 // our object array is objectArray
 let recoveredCsvData = ""; // our final recovered csv data
+let recoveredCsvDataWithBreakPoint = ""; // our final recovered csv data, with break point as shown in the assignment doc
 
 // one method I saw on google, is to use Object.keys(obj) to get the keys in an array and so on.
 // Part5, Step 1: use Object.keys(obj) to get the keys in an array first
@@ -212,6 +213,7 @@ console.log('\n');
 // Part5, Step 3: loop through whole objectArray, get individual object key's value, convert them to string and add them in your final string to get the final csv data
 // convert the key array into a string with delimter ',' and add it in the final csv string
 recoveredCsvData += key.join(',');
+recoveredCsvDataWithBreakPoint += key.join(',');
 
 
 console.log('Part5, Step 3: loop through whole objectArray, get individual object value, convert them to string and add them in your final string to get the final csv data');
@@ -228,9 +230,18 @@ for (let i = 0; i<objectArray.length; i++) { // looping through individual row (
     let valueString = valueArrayString.join(',');
     recoveredCsvData += "\n";
     recoveredCsvData += valueString;
+
+    ////// extra work, to get csv data way its shown in the assignment document
+    recoveredCsvDataWithBreakPoint += "\\n";
+    recoveredCsvDataWithBreakPoint += valueString;
 }
 
-console.log('Recovered CSV Final Data: ');
+console.log('Recovered CSV Final Data the way its shown in the assignment document: ');
+console.log(recoveredCsvDataWithBreakPoint);
+console.log('\n');
+
+console.log('Actual Recovered CSV Final Data: ');
+console.log('\n');
 console.log(recoveredCsvData);
 console.log('\n');
 
